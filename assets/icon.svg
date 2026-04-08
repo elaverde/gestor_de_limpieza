@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#282A36"/>
+      <stop offset="100%" style="stop-color:#1C1F26"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#82AAFF;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#C792EA;stop-opacity:0.15"/>
+    </linearGradient>
+    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#C792EA"/>
+      <stop offset="100%" style="stop-color:#82AAFF"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFCB6B"/>
+      <stop offset="100%" style="stop-color:#F78C6C"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#C3E88D"/>
+      <stop offset="100%" style="stop-color:#82AAFF"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="outerGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo redondeado -->
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <rect width="128" height="128" rx="26" fill="none" stroke="url(#border)" stroke-width="1.5" stroke-opacity="0.5"/>
+
+  <!-- Halo de fondo -->
+  <ellipse cx="64" cy="72" rx="46" ry="40" fill="#C792EA" fill-opacity="0.08" filter="url(#outerGlow)"/>
+
+  <!-- Carpeta cuerpo -->
+  <rect x="18" y="54" width="92" height="58" rx="10" fill="url(#folder)" stroke="url(#border)" stroke-width="1.8"/>
+
+  <!-- Carpeta pestana -->
+  <path d="M18 62 L18 48 Q18 42 24 42 L50 42 Q55 42 57 47 L62 54 L110 54 Q116 54 116 60 L116 62 Z"
+        fill="url(#folder)" stroke="url(#border)" stroke-width="1.8"/>
+
+  <!-- Lineas dentro -->
+  <line x1="30" y1="72" x2="98" y2="72" stroke="#82AAFF" stroke-width="2.5" stroke-opacity="0.45" stroke-linecap="round"/>
+  <line x1="30" y1="83" x2="82" y2="83" stroke="#82AAFF" stroke-width="2.5" stroke-opacity="0.28" stroke-linecap="round"/>
+  <line x1="30" y1="94" x2="66" y2="94" stroke="#82AAFF" stroke-width="2.5" stroke-opacity="0.15" stroke-linecap="round"/>
+
+  <!-- Rayo central con glow -->
+  <g filter="url(#glow)">
+    <path d="M68 20 L55 50 L65 50 L50 84 L82 46 L71 46 Z"
+          fill="url(#bolt)" stroke="#FFCB6B" stroke-width="0.8" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- Chispa superior derecha -->
+  <g filter="url(#glow)" opacity="0.95">
+    <path d="M101 14 L103 21 L110 18 L104 24 L108 31 L101 25 L94 30 L97 23 L91 18 L98 21 Z"
+          fill="url(#spark)"/>
+  </g>
+
+  <!-- Puntos decorativos -->
+  <circle cx="20" cy="22" r="3.5" fill="#C792EA" opacity="0.65" filter="url(#glow)"/>
+  <circle cx="112" cy="112" r="2.5" fill="#82AAFF" opacity="0.5"/>
+  <circle cx="108" cy="22" r="2" fill="#C3E88D" opacity="0.4"/>
+</svg>
